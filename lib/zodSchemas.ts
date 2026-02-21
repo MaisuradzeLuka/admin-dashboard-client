@@ -8,22 +8,22 @@ export const signInSchema = z.object({
   }),
   password: z
     .string()
-    .min(6, { message: "Password must be at least 6 characters long" }),
+    .min(8, { message: "Password must be at least 6 characters long" }),
 });
 
 export const signUpSchema = z
   .object({
-    fullname: z.string().min(1, { message: "Full name is required" }),
+    name: z.string().min(1, { message: "Full name is required" }),
     email: z.string().refine((val) => EMAIL_RE.test(val), {
       message: "Please provide a valid email address",
     }),
     password: z
       .string()
-      .min(6, { message: "Password must be at least 6 characters long" }),
+      .min(8, { message: "Password must be at least 6 characters long" }),
     confirmPassword: z
       .string()
-      .min(6, { message: "Please confirm your password" }),
-    imageUrl: z.string().optional(),
+      .min(8, { message: "Please confirm your password" }),
+    image: z.string().optional(),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords must match",
